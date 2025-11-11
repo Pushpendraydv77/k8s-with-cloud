@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-hello-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx     # 👈 New field instead of annotation
+  tls:
+  - hosts:
+      - k8s.tester.work.gd
+    secretName: nginx-hello-tls
+  rules:
+  - host: k8s.tester.work.gd
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx-hello-service
+            port:
+              number: 80

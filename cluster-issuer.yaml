@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer               # Tells cert-manager to manage SSL cluster-wide
+metadata:
+  name: letsencrypt-prod          # Name you'll reference in your Ingress
+spec:
+  acme:                           # We're using ACME protocol (Let's Encrypt)
+    email: hellcynthia4@gmail.com #  Used to register your account with Let's Encrypt
+    server: https://acme-v02.api.letsencrypt.org/directory  # Real Let's Encrypt server
+    privateKeySecretRef:
+      name: letsencrypt-prod       # Where cert-manager stores your account key
+    solvers:
+    - http01:
+        ingress:
+          class: nginx             # Use the NGINX Ingress for HTTP validation
